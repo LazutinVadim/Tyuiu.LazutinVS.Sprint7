@@ -114,9 +114,6 @@ namespace Tyuiu.LazutinVS.Sprint7.Project.V2
                 string filter = textBoxSearch_LVS.Text;
                 if (!string.IsNullOrEmpty(filter))
                 {
-                    // Предполагаем имена колонок как в CSV
-                    // (StoreName LIKE '%text%' OR SupplierName LIKE '%text%')
-                    // Для примера фильтруем по второй колонке (индекс 1)
                     (dataGridView_LVS.DataSource as DataTable).DefaultView.RowFilter =
                         $"[{dataTable.Columns[1].ColumnName}] LIKE '%{filter}%' OR [{dataTable.Columns[3].ColumnName}] LIKE '%{filter}%'";
                 }
